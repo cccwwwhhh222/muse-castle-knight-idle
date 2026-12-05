@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a0910">
+<title>暮色城堡：骑士挂机 · 网页版</title>
+<meta name="description" content="16 位像素风中世纪放置挂机小游戏。骑士自动挥剑推层，升级装备与技能，每 10 层挑战吸血鬼伯爵。浏览器直接开玩，自动存档，支持离线收益。">
+<meta property="og:title" content="暮色城堡：骑士挂机 · 网页版">
+<meta property="og:description" content="16 位像素风放置挂机：自动战斗、装备强化、技能、转生、离线收益。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../screenshots/store_v2/promo_16x9.png">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage" aria-label="暮色城堡：骑士挂机">
+
+  <canvas id="scene" width="540" height="660"></canvas>
+
+  <!-- 顶部信息条 -->
+  <div id="topbar">
+    <div class="gold"><img src="assets/Textures/UI/icons_b/icons_b_11.png" alt=""><span id="gold">0</span></div>
+    <div class="floorbox">
+      <div class="floor" id="floor">第 1 层</div>
+      <div class="wavebar"><i id="wavefill"></i></div>
+      <div class="wavetext" id="wavetext">波次 1/4</div>
+    </div>
+    <div class="waves"><span id="waves">4</span><img src="assets/Textures/UI/icons_b/icons_b_08.png" alt=""></div>
+    <button class="adv" id="adv">自动推层 开</button>
+  </div>
+
+  <div class="hint" id="hint">点「升级」花金币提升战力</div>
+
+  <!-- 底部 HUD -->
+  <div id="hud">
+    <div class="hprow">
+      <div class="hpbar"><i id="hpfill"></i><span id="hptext">生命 150/150</span></div>
+      <div class="dps">DPS <b id="dps">0</b></div>
+    </div>
+    <div class="energy"><i id="energyfill"></i></div>
+    <div class="stats">
+      <span>攻击 <b id="stat-atk">0</b></span>
+      <span>攻速 <b id="stat-spd">0</b></span>
+      <span>防御 <b id="stat-def">0</b></span>
+      <span>格挡 <b id="stat-block">0%</b></span>
+    </div>
+    <div class="actions">
+      <button class="act" data-act="bash">
+        <span class="ico"><img src="assets/Textures/UI/icons_a/icons_a_04.png" alt=""></span>
+        <span class="cost">40</span><b>盾击</b>
+      </button>
+      <button class="act" data-act="whirl">
+        <span class="ico"><img src="assets/Textures/UI/icons_a/icons_a_03.png" alt=""></span>
+        <span class="cost">60</span><b>旋风斩</b>
+      </button>
+      <button class="act" data-act="holy">
+        <span class="ico"><img src="assets/Textures/UI/icons_b/icons_b_06.png" alt=""></span>
+        <span class="cost">50</span><b>圣光护体</b>
+      </button>
+      <button class="act gear" data-act="upgrade">
+        <span class="ico"><img src="assets/Textures/UI/icons_a/icons_a_07.png" alt=""></span>
+        <b>升级</b>
+      </button>
+      <button class="act" data-act="menu">
+        <span class="ico menuico">≡</span>
+        <b>菜单</b>
+      </button>
+    </div>
+  </div>
+
+  <!-- 升级面板 -->
+  <div class="modal hidden" id="panel">
+    <div class="panelbox">
+      <div class="ptitle"><span>升级面板</span><button class="close" data-act="close">✕</button></div>
+      <div class="resline">
+        <span class="r"><img src="assets/Textures/UI/icons_b/icons_b_11.png" alt=""><b id="p-gold">0</b> 金币</span>
+        <span class="r"><img src="assets/Textures/UI/icons_b/icons_b_09.png" alt=""><b id="p-souls">0</b> 魂</span>
+      </div>
+      <div class="tabs" id="tabs">
+        <button data-tab="attr" class="on">属性</button>
+        <button data-tab="equip">装备</button>
+        <button data-tab="skill">技能</button>
+        <button data-tab="rebirth">转生</button>
+      </div>
+      <div class="pbody" id="pbody"></div>
+      <div class="pfoot" id="pfoot">金币升属性，Boss 掉装备品质</div>
+    </div>
+  </div>
+
+  <!-- 暂停菜单 -->
+  <div class="modal hidden" id="pause">
+    <div class="panelbox small">
+      <div class="ptitle"><span>暂停</span><button class="close" data-act="resume">✕</button></div>
+      <div class="pbody menu" id="pausemenu">
+        <button class="line" data-act="resume">继续游戏</button>
+        <button class="line" data-act="music">音乐 <b id="pm-music">开</b></button>
+        <button class="line" data-act="sfx">音效 <b id="pm-sfx">开</b></button>
+        <button class="line" data-act="share">分享 / 二维码</button>
+        <button class="line tip" data-act="taptap">在 TapTap 打开原作</button>
+        <button class="line danger" data-act="clear">清空存档 <b id="pm-clear"></b></button>
+      </div>
+      <div class="pfoot">自动存档 · 关掉页面也会继续挂机</div>
+    </div>
+  </div>
+
+  <!-- 分享二维码 -->
+  <div class="modal hidden" id="share">
+    <div class="panelbox small">
+      <div class="ptitle"><span>分享</span><button class="close" data-act="close-share">✕</button></div>
+      <div class="pbody sharebody">
+        <img src="qr.png" alt="二维码" class="qr">
+        <p>扫码在手机上打开网页版<br>或把链接发给朋友</p>
+        <button class="line" data-act="copy">复制链接</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 离线收益 -->
+  <div class="modal hidden" id="offline">
+    <div class="panelbox small">
+      <div class="ptitle"><span>离线收益</span></div>
+      <div class="pbody offbody">
+        <p class="big">你挂机了 <b id="off-time">0 分钟</b></p>
+        <p>骑士在你离开时继续战斗：</p>
+        <p class="gain"><img src="assets/Textures/UI/icons_b/icons_b_11.png" alt=""><b id="off-gold">0</b> 金币</p>
+        <p class="gain"><img src="assets/Textures/UI/icons_b/icons_b_09.png" alt=""><b id="off-souls">0</b> 魂</p>
+        <p class="dim">离线最多累计 8 小时，前 2 小时全额效率</p>
+        <button class="line claim" data-act="claim">收下奖励</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 死亡 -->
+  <div class="modal hidden" id="death">
+    <div class="deathbox">
+      <p class="dead">你被击败了</p>
+      <div class="deathbtns">
+        <button data-act="revive">重新挑战</button>
+        <button class="blue" data-act="retreat">退回上一层</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 标题页 -->
+  <div id="title">
+    <div class="title-inner">
+      <h1><span class="t1">暮色城堡</span><span class="t2">骑士 挂机</span></h1>
+      <button class="start" id="start">开始冒险</button>
+      <div class="tg">
+        <button data-act="music">音乐 <b id="tg-music">开</b></button>
+        <button data-act="sfx">音效 <b id="tg-sfx">开</b></button>
+      </div>
+      <p class="tagline">自动战斗 · 自动存档 · 竖屏挂机</p>
+      <p class="weblabel">网页版 · 存档只存在这台设备</p>
+    </div>
+    <div class="loading" id="loading">加载中…</div>
+  </div>
+
+  <div id="toast"></div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
