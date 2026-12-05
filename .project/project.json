@@ -1,0 +1,83 @@
+{
+  "$schema": "../schemas/project.schema.json",
+  "project_id": "m_9kah",
+  "author": {
+    "id": "389180160"
+  },
+  "entry": "main.lua",
+  "version": "1.0.34",
+  "taptap_publish": {
+    "title": "暮色城堡：骑士挂机",
+    "category": "casual",
+    "screen_orientation": "portrait",
+    "collection_type": "sce",
+    "app_platforms": "1,2",
+    "app_id": 1104632,
+    "developer_id": 555802,
+    "miniapp_id": "tapmcvhpfkxgh9qa2c",
+    "description": "16位像素风中世纪挂机：骑士自动挥剑推城堡，升级装备与技能，每10层挑战吸血鬼伯爵。",
+    "trial_note": "开发者的话\n各位好，我是《暮色城堡：骑士挂机》的开发者。\n做这个游戏的起点很简单：我想做一款**不用一直盯着屏幕也能变强**的小游戏。所以里面没有强制点击、没有体力限制，你把它放在一边，骑士会自己挥剑、自己格挡、自己往上爬；你回来时，他打下来的金币和魂都在。\n- 每 10 层会遇到**吸血鬼伯爵**，它会放蝙蝠群、吸血、翅膀冲击——这是少数需要你瞄一眼的地方。\n- 打不过也没关系，可以**退回上一层刷资源**，把金币拿去升属性、强化装备，再回来推。也可以打开「自动推层」让它一直往上顶。\n- 觉得卡住了，就**转生**：清空进度，换永久加成，下一次会更强。\n- 下线再回来有**离线收益**（最多 8 小时，前 2 小时按 50% 效率），挂一晚回来能明显变强。\n美术是 16 位像素风，音乐和音效也是照着这个调子做的。目前是第一个可玩版本，内容到 100 层、三块城堡区域。\n如果玩的时候觉得哪里别扭——太快、太慢、按钮太小、某个地方看不懂——都欢迎告诉我，我会继续改。\n祝你在暮色城堡里推塔顺利。\n—— 开发者",
+    "gameplay_demo_video_id": 6164270,
+    "release_phase": "public_test"
+  },
+  "assets": {
+    "screenshots": [
+      "./assets/screenshots/castle_showcase_01.png",
+      "./assets/screenshots/castle_showcase_02.png",
+      "./assets/screenshots/castle_showcase_03.png"
+    ],
+    "screenshot_urls": [
+      "https://img-tc.tapimg.com/market/images/FsQ0nBgUfV9mRh7M6RnK8AvdJ_H4.png",
+      "https://img-tc.tapimg.com/market/images/FnQCo7wdTiDekwvF304_jTnXh_JX.png",
+      "https://img-tc.tapimg.com/market/images/FncBZjrwCgrC0C3nJOARxEdJ7smO.png"
+    ],
+    "icon": "./_uploads/cc08631e4a0f583b0cfa8bc9c30be913d1cb6b027b31af1794e527f8362d703d.jpg",
+    "icon_url": "https://img-tc.tapimg.com/market/images/Ft9DpJeWxpVJyvZJZG9JODngJCS-.jpg",
+    "promotional_image": "./_uploads/f1bb977a3f84a24e8887a3a4c3c169e744416d6707c7dab6c9dd170ed5450c84.png",
+    "promotional_image_url": "https://img-tc.tapimg.com/market/images/FqIXsHpjknbI4CEoWa4445VzarTv.png",
+    "square_promotional_image": "./_uploads/575e738c0adf24780c9d294db25a2ee7b196535def271b60f2731b832849d9e0.png",
+    "square_promotional_image_url": "https://img-tc.tapimg.com/market/images/FkP57RLc3f41prZii7cpRGa8FLwQ.png",
+    "cover_vertical": "./.project/game_material/COVER_VERTICAL_2026-11-28T03-54-05_01.png",
+    "cover_vertical_url": "https://img-tc.tapimg.com/market/images/Fr3h5EUTcsuGeKqHPOknxAp6I6Sr.png",
+    "cover_horizontal": "./.project/game_material/COVER_HORIZONTAL_2026-11-28T03-54-05_01.png",
+    "cover_horizontal_url": "https://img-tc.tapimg.com/market/images/FqHRSQmlu9GVGCfzE2ntxpQNIdNR.png"
+  },
+  "metadata": {
+    "updated_at": "2026-11-29T02:54:46.084Z",
+    "promo_dependent_hash": "f68f6e7961b1ae16f8964b3a18512176"
+  },
+  "test_qrcode": {
+    "url": "https://img-tc.tapimg.com/market/images/FsvVI3RHv9vDirK9Om0DD0BQco8-.png",
+    "generated_at": "2026-11-29T02:54:46.084Z",
+    "pending_upload": null,
+    "preview_url": "https://www.taptap.cn/qrcode/miniapp?id=tapmcvhpfkxgh9qa2c&type=develop&version_id=632702",
+    "mode": "develop",
+    "game_version": "1.0.34",
+    "map_version": "35",
+    "version_id": "632702",
+    "miniapp_id": "tapmcvhpfkxgh9qa2c"
+  },
+  "dc_publish_sync": {
+    "synced": true,
+    "dcVersion": "V-20261128-3",
+    "dcStatus": "PUBLISHED",
+    "baseFields": {
+      "title": "暮色城堡：骑士挂机",
+      "description": "16位像素风中世纪挂机：骑士自动挥剑推城堡，升级装备与技能，每10层挑战吸血鬼伯爵。",
+      "category": "casual",
+      "trial_note": "开发者的话\n各位好，我是《暮色城堡：骑士挂机》的开发者。\n做这个游戏的起点很简单：我想做一款**不用一直盯着屏幕也能变强**的小游戏。所以里面没有强制点击、没有体力限制，你把它放在一边，骑士会自己挥剑、自己格挡、自己往上爬；你回来时，他打下来的金币和魂都在。\n- 每 10 层会遇到**吸血鬼伯爵**，它会放蝙蝠群、吸血、翅膀冲击——这是少数需要你瞄一眼的地方。\n- 打不过也没关系，可以**退回上一层刷资源**，把金币拿去升属性、强化装备，再回来推。也可以打开「自动推层」让它一直往上顶。\n- 觉得卡住了，就**转生**：清空进度，换永久加成，下一次会更强。\n- 下线再回来有**离线收益**（最多 8 小时，前 2 小时按 50% 效率），挂一晚回来能明显变强。\n美术是 16 位像素风，音乐和音效也是照着这个调子做的。目前是第一个可玩版本，内容到 100 层、三块城堡区域。\n如果玩的时候觉得哪里别扭——太快、太慢、按钮太小、某个地方看不懂——都欢迎告诉我，我会继续改。\n祝你在暮色城堡里推塔顺利。\n—— 开发者",
+      "icon_url": "https://img-tc.tapimg.com/market/images/Ft9DpJeWxpVJyvZJZG9JODngJCS-.jpg",
+      "banner_url": "https://img-tc.tapimg.com/market/images/FqIXsHpjknbI4CEoWa4445VzarTv.png",
+      "square_promo_url": "https://img-tc.tapimg.com/market/images/FkP57RLc3f41prZii7cpRGa8FLwQ.png",
+      "cover_horizontal_url": "https://img-tc.tapimg.com/market/images/FqHRSQmlu9GVGCfzE2ntxpQNIdNR.png",
+      "cover_vertical_url": "https://img-tc.tapimg.com/market/images/Fr3h5EUTcsuGeKqHPOknxAp6I6Sr.png",
+      "screenshot_urls": [
+        "https://img-tc.tapimg.com/market/images/FsQ0nBgUfV9mRh7M6RnK8AvdJ_H4.png",
+        "https://img-tc.tapimg.com/market/images/FnQCo7wdTiDekwvF304_jTnXh_JX.png",
+        "https://img-tc.tapimg.com/market/images/FncBZjrwCgrC0C3nJOARxEdJ7smO.png"
+      ]
+    },
+    "pending": {},
+    "baseGameplayDemoVideoId": 6164270
+  }
+}
